@@ -215,6 +215,9 @@ func (v *VllmModel) Embed(ctx context.Context, modelName *string, request EmbedR
 	}
 
 	req.Header.Set("Content-Type", "application/json")
+	if v.baseModel.requestHeaders != nil {
+		v.baseModel.requestHeaders(req)
+	}
 	if auth := BearerAuth(apiConfig); auth != "" {
 		req.Header.Set("Authorization", auth)
 	}
@@ -294,6 +297,9 @@ func (v *VllmModel) ListModels(ctx context.Context, apiConfig *APIConfig) ([]Lis
 	}
 
 	req.Header.Set("Content-Type", "application/json")
+	if v.baseModel.requestHeaders != nil {
+		v.baseModel.requestHeaders(req)
+	}
 	if auth := BearerAuth(apiConfig); auth != "" {
 		req.Header.Set("Authorization", auth)
 	}
