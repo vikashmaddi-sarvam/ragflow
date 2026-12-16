@@ -89,6 +89,29 @@
       "tools": {
         "support": true
       }
+    },
+    {
+      "name": "deepseekv4.1-flash-1214",
+      "context_length": 1048576,
+      "max_output": 32768,
+      "model_types": [
+        "chat",
+        "vision"
+      ],
+      "tools": {
+        "support": true
+      }
+    },
+    {
+      "name": "qwen38-27b",
+      "context_length": 262144,
+      "model_types": [
+        "chat",
+        "vision"
+      ],
+      "tools": {
+        "support": true
+      }
     }
   ]
 }

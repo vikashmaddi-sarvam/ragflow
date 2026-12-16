@@ -82,11 +82,13 @@ func TestSarvamCatalogOnlyServerlessModels(t *testing.T) {
 		"gemma4",
 		"deepseekv4.1-flash-1017",
 		"deepseekv4.1-flash-1017-interactive",
+		"deepseekv4.1-flash-1214",
+		"qwen38-27b",
 	}
 	slices.Sort(got)
 	slices.Sort(want)
 	if !slices.Equal(got, want) {
-		t.Errorf("models=%v, want the seven serverless models %v", got, want)
+		t.Errorf("models=%v, want the nine serverless models %v", got, want)
 	}
 }
 
